@@ -10,6 +10,11 @@ class KursovayaControllers {
         res.json(musicianDB)
     }
 
+    async getMusicians(req, res){
+        const musicianDB = await db.query(`SELECT * FROM musicians`)
+        res.json(musicianDB.rows)
+    }
+
     async updateMusician(req, res){
         const {musician, release_of_artist_year} = req.body
         const musicianDB = await db.query(`UPDATE musicians SET musician = $1, release_of_artist_year = $2 WHERE id = $3 RETURNING *`, [musician, release_of_artist_year, req.params.id])
@@ -29,6 +34,11 @@ class KursovayaControllers {
         res.json(song)
     }
 
+    async getSongs(req, res){
+        const songDB = await db.query(`SELECT * FROM songs`)
+        res.json(songDB.rows)
+    }
+
     async updateMSong(req, res){
         const {song_name, album, genre, release_year, song_rating, musician_id} = req.body
         const song = await db.query(`UPDATE songs SET song_name = $1, album = $2, genre = $3, release_year = $4, song_rating = $5, musician_id = $6 WHERE id = $7 RETURNING *`, [song_name, album, genre, release_year, song_rating, musician_id, req.params.id])
@@ -46,6 +56,11 @@ class KursovayaControllers {
         const {song_id, award} = req.body
         const award_of_song = await db.query(`INSERT INTO awards_of_songs (song_id, award) values ($1, $2) RETURNING * `, [song_id, award])
         res.json(award_of_song)
+    }
+
+    async getAward_of_songs(req, res){
+        const award_of_songDB = await db.query(`SELECT * FROM awards_of_songs`)
+        res.json(award_of_songDB.rows)
     }
 
     async updateAward_of_song(req, res){
